@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サラリーマン西郷隆盛</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&display=swap');
+
+  :root {
+    --satsuma: #8B1A1A;
+    --gold: #C8A84B;
+    --ink: #1A1208;
+    --parchment: #F5EDD6;
+    --brush: #2C1810;
+    --mist: #E8DFC0;
+    --accent: #4A7856;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: 'Noto Serif JP', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(139,26,26,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(74,120,86,0.1) 0%, transparent 50%);
+  }
+
+  #title-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .title-deco {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--satsuma), var(--gold), transparent);
+  }
+
+  .title-icon {
+    font-size: 6rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 20px rgba(200,168,75,0.4));
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    background: linear-gradient(135deg, var(--gold), #FFF5D0, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    color: var(--mist);
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+  }
+
+  .era-badge {
+    background: var(--satsuma);
+    color: var(--gold);
+    padding: 0.3rem 1.5rem;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(200,168,75,0.3);
+  }
+
+  .intro-text {
+    max-width: 500px;
+    line-height: 1.9;
+    font-size: 0.9rem;
+    color: var(--mist);
+    margin-bottom: 2.5rem;
+    border-left: 3px solid var(--satsuma);
+    padding-left: 1.2rem;
+    text-align: left;
+  }
+
+  .start-btn {
+    background: linear-gradient(135deg, var(--satsuma), #6B1010);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    padding: 1rem 3rem;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .start-btn:hover {
+    background: linear-gradient(135deg, #A82020, #8B1A1A);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(139,26,26,0.5);
+  }
+
+  #game-screen { display: none; padding: 1rem; max-width: 900px; margin: 0 auto; }
+
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.2rem;
+    background: rgba(44,24,16,0.8);
+    border: 1px solid rgba(200,168,75,0.3);
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(10px);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .character-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--mist);
+    opacity: 0.7;
+  }
+
+  .stat-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-bar-wrap {
+    width: 60px;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .stat-bar {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  .bar-loyalty { background: linear-gradient(90deg, var(--satsuma), #E05050); }
+  .bar-skill { background: linear-gradient(90deg, var(--accent), #7ABD94); }
+  .bar-trust { background: linear-gradient(90deg, #4A6FA5, #7BA4D4); }
+  .bar-stress { background: linear-gradient(90deg, #C8882A, #F4C56A); }
+
+  .year-display {
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--mist);
+  }
+
+  .year-num {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+  }
+
+  .event-card {
+    background: linear-gradient(135deg, rgba(44,24,16,0.95), rgba(26,18,8,0.95));
+    border: 1px solid rgba(200,168,75,0.4);
+    border-radius: 6px;
+    padding: 2rem;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+    animation: cardIn 0.4s ease;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--gold), var(--satsuma));
+  }
+
+  .event-period {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--satsuma);
+    margin-bottom: 0.5rem;
+  }
+
+  .event-title {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .historical-link {
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.2rem;
+    opacity: 0.85;
+  }
+
+  .event-portrait {
+    float: right;
+    font-size: 4rem;
+    margin: 0 0 1rem 1.5rem;
+    filter: drop-shadow(0 0 15px rgba(200,168,75,0.3));
+  }
+
+  .event-desc {
+    line-height: 1.9;
+    font-size: 0.92rem;
+    color: var(--mist);
+    margin-bottom: 1.5rem;
+  }
+
+  .saigo-quote {
+    background: rgba(139,26,26,0.2);
+    border-left: 3px solid var(--satsuma);
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    color: var(--parchment);
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    clear: both;
+  }
+
+  .choices-grid {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .choice-btn {
+    background: rgba(44,24,16,0.6);
+    border: 1px solid rgba(200,168,75,0.3);
+    color: var(--parchment);
+    padding: 1rem 1.5rem;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 4px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    transition: all 0.25s;
+    width: 100%;
+  }
+
+  .choice-btn:hover {
+    border-color: var(--gold);
+    background: rgba(139,26,26,0.3);
+  }
+
+  .choice-btn.danger {
+    border-color: rgba(200, 50, 50, 0.5);
+    background: rgba(80, 10, 10, 0.5);
+  }
+  .choice-btn.danger:hover {
+    border-color: #FF4444;
+    background: rgba(139,26,26,0.6);
+    box-shadow: 0 0 12px rgba(255,50,50,0.3);
+  }
+  .choice-btn.danger .choice-effect {
+    color: #FF6666;
+  }
+    font-size: 0.7rem;
+    color: var(--accent);
+    display: block;
+    margin-top: 0.3rem;
+    opacity: 0.8;
+  }
+
+  .result-panel {
+    background: rgba(74,120,86,0.15);
+    border: 1px solid rgba(74,120,86,0.4);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+    animation: cardIn 0.4s ease;
+  }
+
+  .result-panel.bad {
+    background: rgba(139,26,26,0.15);
+    border-color: rgba(139,26,26,0.4);
+  }
+
+  .result-title { font-size: 1rem; font-weight: 700; color: var(--gold); margin-bottom: 0.5rem; }
+  .result-text { font-size: 0.88rem; line-height: 1.8; color: var(--mist); }
+
+  .stat-changes {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+
+  .stat-change {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+  .stat-change.up { background: rgba(74,120,86,0.3); color: #7ABD94; }
+  .stat-change.down { background: rgba(139,26,26,0.3); color: #E05050; }
+
+  .next-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--brush), rgba(44,24,16,0.8));
+    color: var(--gold);
+    border: 1px solid rgba(200,168,75,0.5);
+    padding: 0.9rem;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+  }
+
+  .next-btn:hover {
+    background: linear-gradient(135deg, var(--satsuma), var(--brush));
+    box-shadow: 0 4px 15px rgba(139,26,26,0.4);
+  }
+
+  #ending-screen {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .ending-icon { font-size: 5rem; margin-bottom: 1rem; animation: float 3s ease-in-out infinite; }
+  .ending-title { font-size: 2rem; font-weight: 900; color: var(--gold); margin-bottom: 0.5rem; }
+  .ending-subtitle { color: var(--mist); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .ending-desc {
+    max-width: 500px;
+    line-height: 1.9;
+    font-size: 0.9rem;
+    color: var(--mist);
+    margin-bottom: 2rem;
+    border: 1px solid rgba(200,168,75,0.3);
+    padding: 1.5rem;
+    border-radius: 4px;
+    background: rgba(44,24,16,0.5);
+    text-align: left;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(200,168,75,0.2);
+    border: 1px solid rgba(200,168,75,0.3);
+    transition: all 0.3s;
+  }
+  .dot.active { background: var(--gold); }
+  .dot.done { background: var(--satsuma); }
+</style>
+</head>
+<body>
+
+<div id="title-screen">
+  <div class="title-deco"></div>
+  <div class="title-icon">🏯</div>
+  <div class="era-badge">明治維新 × 現代サラリーマン</div>
+  <h1>サラリーマン<br>西郷隆盛</h1>
+  <div class="subtitle">〜 敬天愛人、されど働き方改革 〜</div>
+  <div class="intro-text">
+    あなたは薩摩物産株式会社に勤める西郷隆盛（42歳・課長代理）。<br>
+    部下への義理、上司への諫言、政争の渦巻くオフィス——<br>
+    史実の西郷隆盛が辿った道が、現代の会社生活として蘇る。<br>
+    あなたはどんな選択をするか？
+  </div>
+  <button class="start-btn" onclick="startGame()">▶ ゲームを始める</button>
+</div>
+
+<div id="game-screen">
+  <div class="game-header">
+    <div>
+      <div class="character-name">⚔ 西郷 隆盛（部長代理）</div>
+      <div style="font-size:0.7rem; color:var(--mist); margin-top:0.2rem; letter-spacing:0.1em">薩摩物産㈱ 鹿児島支店</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-label">義</div>
+        <div class="stat-bar-wrap"><div class="stat-bar bar-loyalty" id="bar-loyalty" style="width:70%"></div></div>
+        <div class="stat-value" id="val-loyalty">70</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">能</div>
+        <div class="stat-bar-wrap"><div class="stat-bar bar-skill" id="bar-skill" style="width:65%"></div></div>
+        <div class="stat-value" id="val-skill">65</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">信</div>
+        <div class="stat-bar-wrap"><div class="stat-bar bar-trust" id="bar-trust" style="width:60%"></div></div>
+        <div class="stat-value" id="val-trust">60</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">疲</div>
+        <div class="stat-bar-wrap"><div class="stat-bar bar-stress" id="bar-stress" style="width:30%"></div></div>
+        <div class="stat-value" id="val-stress">30</div>
+      </div>
+    </div>
+    <div class="year-display">
+      <span class="year-num" id="year-display">Year 1</span>
+      <span style="font-size:0.7rem; color:var(--mist)">/ 5年目</span>
+    </div>
+  </div>
+
+  <div class="progress-dots" id="progress-dots"></div>
+  <div id="event-area"></div>
+</div>
+
+<div id="ending-screen">
+  <div class="ending-icon" id="ending-icon">⚔</div>
+  <div class="ending-title" id="ending-title">最後の言葉</div>
+  <div class="ending-subtitle" id="ending-subtitle"></div>
+  <div class="ending-desc" id="ending-desc"></div>
+  <button class="start-btn" onclick="resetGame()">もう一度プレイ</button>
+</div>
+
+<script>
+const events = [
+  {
+    year: "第1年目",
+    title: "島流し人事の打診",
+    historical: "📜 史実：島津久光の政策に異議を唱えた西郷は奄美大島へ遠島処分となった（1858年）",
+    portrait: "😤",
+    period: "左遷・島流し編",
+    desc: "新社長・島津部長（関連会社のオーナー系）が就任し、早速「支店改革」を掲げた。\n\nあなた（西郷）は本社の方針に公然と異議を唱えたことで睨まれ、人事部から呼び出される。\n\n「西郷くん。来月から沖縄離島プロジェクトへの出向を打診したい。期間は…未定だ」",
+    quote: "「どうせ死なん、やってみもよかあ」",
+    choices: [
+      {
+        text: "黙って受け入れる。部下や後輩のためにも今は耐えるべきだ",
+        effect: "",
+        result: {
+          good: true,
+          title: "島流し出向、受諾",
+          text: "「承りました」と一言だけ答えた西郷。\n\n沖縄の離島プロジェクトは想像以上の孤独と不便の連続だったが、地元の人々との交流で人間としての器を大きく磨いた。2年後、本社から「帰還要請」が届く——君がいないと困る、と。",
+          changes: {loyalty:15, skill:5, trust:10, stress:20}
+        }
+      },
+      {
+        text: "「理由を聞かせてください」と上司に直談判する",
+        effect: "",
+        result: {
+          good: false,
+          title: "直談判、しかし…",
+          text: "「会社の方針に逆らうのか」と逆に叱られ、出向期間が「3年以上」に延長された。しかし筋を通した姿勢は部下たちの心に残り、西郷を慕う若者が増えていった。",
+          changes: {loyalty:5, skill:0, trust:15, stress:15}
+        }
+      },
+      {
+        text: "辞表を叩きつける。こんな会社、辞めてやる！",
+        effect: "",
+        result: {
+          good: false,
+          title: "衝動の代償",
+          text: "辞表を書きかけたが、机の上に置いたままにした。翌朝、同期の大久保から「お前が辞めたら薩摩物産はどうなる？もう少し耐えろ」と説得された。辞表は引き出しにしまわれた。\n\nただ、この一件で頭の中がぐるぐると乱れ、しばらく仕事に身が入らなかった。提出した企画書に初歩的なミスが続き、「西郷は最近おかしい」と囁かれ始めた。",
+          changes: {loyalty:-10, skill:-10, trust:-15, stress:-10}
+        }
+      }
+    ]
+  },
+  {
+    year: "第2年目",
+    title: "王政復古プロジェクト発足",
+    historical: "📜 史実：西郷は薩長同盟・王政復古の中心となり、旧体制打倒の政治工作を進めた（1867-68年）",
+    portrait: "🤝",
+    period: "社内革命編",
+    desc: "出向から戻った西郷は、会社の旧体制に疑問を持つ若手社員たちに担ぎ上げられる。\n\n「西郷さん、このままでは会社は終わります。古い役員陣を一掃して、新しい経営体制を作りましょう。長州商事さんとも手を組みました」\n\n——長州商事は長年のライバル会社だ。しかし確かに、このままでは会社の未来はない。",
+    quote: "「命もいらず、名もいらず、官位も金もいらぬ人は、始末に困るもの也」",
+    choices: [
+      {
+        text: "長州商事との「薩長アライアンス」を組んで旧体制改革に乗り出す",
+        effect: "",
+        result: {
+          good: true,
+          title: "薩長アライアンス締結！",
+          text: "最初は敵対していた長州商事のメンバーとも膝を突き合わせ、「会社をよくしたい」という共通の思いを確認し合った。\n\n半年後、旧体制派の役員が一斉辞任。株主総会で新経営陣が誕生し、西郷は改革の立役者として名を馳せた。",
+          changes: {loyalty:5, skill:20, trust:15, stress:25}
+        }
+      },
+      {
+        text: "静観する。社内政治には関わらない方が賢明だ",
+        effect: "",
+        result: {
+          good: false,
+          title: "日和見の代償",
+          text: "西郷が動かない間に改革運動は失速し、旧体制派が巻き返した。部下たちは失望し、「西郷さんも結局は保身を優先するのか」と囁いた。\n\n遅ればせながら動き始めた西郷だったが、すでに主導権は他者の手に渡っていた。何もしなかった半年間で、西郷の交渉感覚と政治的嗅覚はすっかり鈍ってしまっていた。",
+          changes: {loyalty:-10, skill:-10, trust:-5, stress:-5}
+        }
+      },
+      {
+        text: "若手を鼓舞しつつ自分は黒幕として動く。表に出ない",
+        effect: "",
+        result: {
+          good: true,
+          title: "縁の下の力持ち",
+          text: "西郷は表には出ず、若手社員一人ひとりと個別に話し合い、方向性を整え、時に背中を押した。\n\n改革は成功し、功績は若手たちのものとなった。西郷は「あの人がいなければ無理だった」と語られる存在になった。",
+          changes: {loyalty:10, skill:10, trust:10, stress:10}
+        }
+      },
+      {
+        text: "「使えない奴は要らん！！」——部下を怒鳴り散らし、プレッシャーで改革を強引に進める",
+        effect: "",
+        powerhara: true,
+        result: {
+          good: false,
+          title: "恐怖政治、始動",
+          text: "「なんでこんな簡単なことができんとか！お前は役立たずか！！」\n\n西郷の怒声が会議室に響き渡った。若手の村田（新八）は顔面蒼白で固まり、隣の別府（晋介）は机の下で手が震えていた。\n\n確かに改革は「速く」進んだ。しかし翌週、村田が突然の休職届を出した。その翌月、別府も。廊下では「西郷さんの下にだけは行きたくない」という声が流れ始めた。\n\n……大久保から呼び出しを受けた。「お前、最近どうなっとるんだ」",
+          changes: {loyalty:-30, skill:5, trust:-25, stress:-20}
+        }
+      }
+    ]
+  },
+  {
+    year: "第3年目",
+    title: "廃藩置県リストラ問題",
+    historical: "📜 史実：明治新政府による廃藩置県（1871年）。藩士たちの職が失われ、多くの武士が路頭に迷った",
+    portrait: "😰",
+    period: "改革の苦悩編",
+    desc: "新体制の下、会社は大規模な組織改革を断行した。\n\n地方支店は本社直轄に統合され、旧来の「藩閥組織」は解体。かつて西郷が守り育てた鹿児島支店の先輩・後輩たちが大量にリストラの対象となった。\n\n「西郷さん、あなたが改革を進めたせいで俺たちは路頭に迷うんですよ！」\n\n後輩の桐野利秋（きりの・としあき）は涙ながらに訴えかけてきた。かつての「人斬り半次郎」も、今は会社で共に戦う仲間だ。",
+    quote: "「人を相手にせず、天を相手にせよ」",
+    choices: [
+      {
+        text: "会社の方針を支持しつつ、解雇される後輩たちの転職・再就職を全力で支援する",
+        effect: "",
+        result: {
+          good: true,
+          title: "仁義の落とし前",
+          text: "西郷は昼夜問わず知人に電話をかけ、後輩たちの転職先を探し回った。\n\n40人の後輩のうち38人が新しい職を得た。「あの人だけは裏切らなかった」という評判が生まれ、西郷の義理人情は伝説になった。ただし過労で倒れ、1週間入院することになった。\n\n本業の案件は後回しになり続け、担当プロジェクトの遅延が積み重なった。上司から「西郷くん、君の本来の仕事はどこへ行った」と苦言を呈された。",
+          changes: {loyalty:20, skill:-10, trust:10, stress:30}
+        }
+      },
+      {
+        text: "経営陣に直談判し、リストラの規模を縮小するよう交渉する",
+        effect: "",
+        result: {
+          good: true,
+          title: "交渉成立",
+          text: "「解雇する前に配置転換を検討してほしい」という西郷の提案が一部通り、15人が社内異動という形で会社に残ることができた。\n\n「折れない」男の交渉力が評価され、人事部長からの信頼も増した。",
+          changes: {loyalty:5, skill:10, trust:15, stress:20}
+        }
+      },
+      {
+        text: "「これが時代の流れだ」と後輩に言い聞かせ、会社の改革を粛々と進める",
+        effect: "",
+        result: {
+          good: false,
+          title: "失われた信頼",
+          text: "「西郷さんも変わってしまった」——鹿児島の後輩たちは離れていった。会社の上層部からは評価されたが、心のどこかに空洞ができた気がした。\n\n以降、桐野利秋・篠原国幹（くにもと）ら旧友たちとの溝が深まっていく。",
+          changes: {loyalty:-15, skill:0, trust:-20, stress:-5}
+        }
+      },
+      {
+        text: "「グダグダ言うな！お前らが弱いから切られるんじゃ！！」——泣きついてきた桐野利秋を怒鳴りつける",
+        effect: "",
+        powerhara: true,
+        result: {
+          good: false,
+          title: "鬼上司、ここに極まれり",
+          text: "「お、お前らが使えんから会社がこうなるんじゃろうが！！甘えるな！！」\n\n西郷の怒声に、桐野利秋は絶句した。その瞬間、桐野の目から涙がひとすじ流れ落ちた。\n\n翌日、桐野は無断欠勤した。篠原国幹から「西郷さん、桐野が昨日から連絡つかないんですが…」というLINEが届いた。\n\n人事部に「ハラスメント相談窓口へのアクセスが増加しています」という通知が届いたのは、その翌週だった。",
+          changes: {loyalty:-35, skill:0, trust:-30, stress:-5}
+        }
+      }
+    ]
+  },
+  {
+    year: "第4年目",
+    title: "海外出張か部下の反乱か",
+    historical: "📜 史実：征韓論争（1873年）。西郷が朝鮮派遣を主張し政府内で対立、最終的に下野した",
+    portrait: "🌏",
+    period: "権力闘争編",
+    desc: "西郷は会社の新規海外プロジェクト（韓国市場参入）の責任者として自ら志願した。\n\n「リストラされた後輩たちの再雇用のために、新しい市場が必要だ。私が先頭に立って現地に乗り込む」\n\n——しかし大久保副社長をはじめとする経営陣は「リスクが高すぎる。今は内部固めが先だ」と猛反対。役員会は紛糾し、会社が二分される事態となった。",
+    quote: "「己を愛するは善からぬことの第一也」",
+    choices: [
+      {
+        text: "経営判断を尊重し、海外進出案を撤回する。会社の一体性を守る",
+        effect: "",
+        result: {
+          good: false,
+          title: "涙の撤退",
+          text: "西郷は一晩考えた末、朝礼で「私の提案は取り下げます」と静かに宣言した。\n\n後輩の篠原国幹が「西郷さん、本気ですか！？」と食ってかかったが、「会社のためだ」と一言だけ答えた。\n\n内心は引き裂かれるようだった。経営陣からの評価は上がったが、こんな会社を作りたかったのか——という疑念が消えない。",
+          changes: {loyalty:-15, skill:0, trust:15, stress:-10}
+        }
+      },
+      {
+        text: "辞表を出して会社を去り、後輩たちとともに新たな道を切り開く",
+        effect: "",
+        setsLeftCompany: true,
+        isResignation: true,
+        result: {
+          good: true,
+          title: "壮絶な退社",
+          text: "「わしは鹿児島に帰る」——西郷は辞表を提出し、後輩100人以上が後に続いた。\n\n鹿児島で農業×コンサルティングの新会社「西郷塾」を設立。お金はないが生き生きとした日々が始まった。\n\n大久保からは「何をしているんだ」という連絡が来たが、西郷は犬と畑仕事をしながら笑って過ごした。",
+          textPowerhara: "「わしは鹿児島に帰る」——西郷は辞表を提出した。\n\n振り返った。誰もいなかった。\n\n廊下はしんと静まり返っていた。かつて怒鳴りつけた部下たちの顔が、扉の向こうに見えた気がした。しかし誰も出てこなかった。\n\n篠原国幹だけが遠くから会釈した。それだけだった。\n\n鹿児島に帰り、一人で「西郷塾」の看板を立てた。入塾希望者は、なかなか来なかった。",
+          changes: {loyalty:25, skill:10, trust:-25, stress:-20}
+        }
+      },
+      {
+        text: "社内調停案として「小規模パイロット事業」を提案し妥協点を探る",
+        effect: "",
+        result: {
+          good: true,
+          title: "知恵の妥協",
+          text: "「まず3人でテスト出張してみましょう」という西郷の折衷案が承認された。\n\n小さく始めた海外事業は2年後に大きく育ち、後輩5人の採用につながった。大局を見ながら小さく動く——これが西郷の新しい戦い方だった。",
+          changes: {loyalty:5, skill:15, trust:10, stress:15}
+        }
+      },
+      {
+        text: "役員会で大久保を「腰抜け！！お前は帳簿しか見えん机上の空論男じゃ！！」と面前で罵倒し、強引に承認させようとする",
+        effect: "",
+        powerhara: true,
+        result: {
+          good: false,
+          title: "役員会、修羅場と化す",
+          text: "「なんでわからんとか大久保！！お前は数字しか見えん冷血漢じゃ！！」\n\n会議室が凍りついた。大久保利通は静かに眼鏡を外し、書類をそっと伏せた。その静けさが、怒鳴り声よりも恐ろしかった。\n\n篠原国幹が袖を引いた。「西郷さん、落ち着いてください……」\n\n翌日、大久保から一通のメモが届いた。『お前とはもう話せない』\n\n——二人の間に、取り返しのつかない亀裂が入った瞬間だった。肝心の海外プロジェクト提案書の中身は、感情に任せた怒鳴り合いの中で誰にも読まれないまま終わった。",
+          changes: {loyalty:-20, skill:-15, trust:-35, stress:-10}
+        }
+      }
+    ]
+  },
+  {
+    year: "第5年目（最終章）",
+    title: "西南の役・最後の戦い",
+    historical: "📜 史実：西南戦争（1877年）。西郷は士族反乱の象徴として担ぎ上げられ、城山で最期を迎えた",
+    portrait: "⚔️",
+    period: "最終決戦編",
+    desc: "会社を去って数年——政府（本社）の政策に不満を持つ旧武士系社員（同業他社リストラ組も含む）が西郷のもとに集まってきた。\n\n先頭に立っているのは、かつての腹心たち。桐野利秋、篠原国幹、村田新八、別府晋介——西郷と共に幾多の修羅場をくぐり抜けてきた男たちだ。\n\n「西郷さん、もう一度立ち上がってください！あの腐った本社を叩き直しましょう！」\n\n西郷は止めようとした。しかし炎はもうすでに燃え上がっていた——。\n\n彼らを止めることもできず、捨てることもできない。西郷は最後の選択を迫られる。",
+    quote: "「おはん、もうここらでよか」",
+    choices: [
+      {
+        text: "みんなと最後まで戦う。たとえ負けても、この戦いに意味はある",
+        effect: "",
+        result: {
+          good: true,
+          title: "城山、最後の会議",
+          text: "西郷は先頭に立ち、最後の会議室へ向かった。\n\n鹿児島本社ビル——通称「城山オフィス」。桐野利秋、篠原国幹、村田新八、別府晋介が横に並んだ。誰も逃げなかった。\n\n本社の監査チームと3時間向き合い、西郷はすべてを語った。書類も資料も持たず、ただ「なぜこう戦ってきたか」を言葉だけで。\n\n処分は免れなかった。しかし会議室を出た瞬間、別府晋介が「西郷さん、お疲れ様でした」と静かに頭を下げた。",
+          changes: {loyalty:30, skill:0, trust:-10, stress:20},
+          ending: "legend"
+        }
+      },
+      {
+        text: "みんなを説得して戦いを止め、自分だけが責任を取って本社に頭を下げる",
+        effect: "",
+        result: {
+          good: true,
+          title: "土下座の美学",
+          text: "西郷は「全ての責任は私にある」と本社に出頭した。\n\n大久保副社長は涙を流しながら、西郷を迎えた。「お前は本当にバカだ。でも、お前がいてくれてよかった」\n\n西郷は降格処分となったが、晩年は顧問として会社に戻り、次世代の育成に力を注いだ。",
+          changes: {loyalty:5, skill:0, trust:20, stress:30},
+          ending: "redemption"
+        }
+      },
+      {
+        text: "「もうよか」と言い残し、一人山に消える——静かな引退",
+        effect: "",
+        result: {
+          good: true,
+          title: "消えた巨人",
+          text: "西郷は誰にも告げず、荷物一つを持って山に入った。\n\n数日後、地元の農家が「西郷という老人がここで働いている」と噂した。その後の消息は誰も知らない。\n\n——しかし、西郷が育てた後輩たちは、それぞれの場所で「義と仁」の精神を持ち続けた。",
+          changes: {loyalty:10, skill:0, trust:0, stress:-30},
+          ending: "silence"
+        }
+      },
+      {
+        text: "「お前らのせいでわしの会社員人生が終わったんじゃ！！いい加減にせんか！！」——集まってきた桐野・村田・別府たちを怒鳴りつけ、追い返す",
+        effect: "",
+        powerhara: true,
+        result: {
+          good: false,
+          title: "すべての橋を燃やした男",
+          text: "「お前らが余計なことをするから話がこじれるんじゃ！！帰れ！！二度と顔を見せるな！！」\n\n桐野利秋が何か言いかけて、口をつぐんだ。村田新八は深々と頭を下げ、黙って踵を返した。別府晋介だけが振り返り、泣いていた。\n\n翌日、全員が去った。誰一人、連絡をよこさなかった。\n\n広い部屋に、西郷と犬だけが残った。\n\n静かだった。あまりにも、静かだった。\n\n何年もの怒りと孤立の中で、西郷はいつしか「どうやって人を動かすか」を完全に忘れていた。",
+          ending: "silence_burned"
+        }
+      }
+    ]
+  }
+];
+
+// =====================================================
+// 8 ENDINGS — determined by stat profile at game end
+// =====================================================
+const endings = {
+
+  // ① 義MAX・信高 → 城山の決戦
+  legend: {
+    icon: "⚔️",
+    title: "城山エンド",
+    subtitle: "「晋どん、もうここらでよか」",
+    rarity: "★★★ レア",
+    condition: "義80↑ かつ 信50↑",
+    shibaComment: "西郷という男は、つくづく損な生き方をする男であった。勝てる戦を捨て、勝てぬ戦に義を見出す。しかしそれが西郷であり、その敗北の美しさゆえに日本人は百年以上この男を愛し続けている。",
+    desc: "最後の舞台は、鹿児島本社ビル——通称「城山オフィス」の会議室だった。\n\n本社から派遣された監査チームが乗り込んできた。議題はひとつ、「西郷グループの解体」。桐野利秋、篠原国幹、村田新八、別府晋介——全員が同じ部屋にいた。\n\n西郷は書類を一枚も持ってこなかった。代わりに、5年分の「なぜこの会社でこう戦ってきたか」を、言葉だけで語った。3時間、誰も遮らなかった。\n\n結果は「敗北」だった。プロジェクトは解散、西郷は役職を剥奪された。\n\nしかし会議室を出るとき、監査チームのリーダーがぽつりと言った。「……あなたみたいな人が、うちの会社にもいればよかった」\n\n別府晋介が静かに隣に並んだ。「西郷さん、お疲れ様でした」\n\n——負けた。でも、恥じるものは何もなかった。\n\n〜 敬天愛人 〜"
+  },
+
+  legend_betrayed: {
+    icon: "🗡️",
+    title: "城山エンド〈裏切り〉",
+    subtitle: "「……なんで、お前らが」",
+    rarity: "★★★ レア（隠し）",
+    condition: "城山エンド かつ パワハラ歴あり",
+    shibaComment: "西郷の器の大きさは天下に知られているが、それはあくまで「そうあろうとした」西郷の話である。人を怒鳴りつけ、傷つけた西郷もまた、同じ一人の人間であった。城山に散った男の目に、最後に映ったものは何であったか。",
+    desc: "最後の舞台は、鹿児島本社ビル——通称「城山オフィス」の会議室だった。\n\n本社から派遣された監査チームが乗り込んできた。議題はひとつ、「西郷グループの解体」。\n\n西郷が会議室に入ると、すでに全員が揃っていた。桐野利秋、篠原国幹、村田新八——そして別府晋介。\n\nしかし、彼らは西郷の隣ではなく、監査チームの対面に座っていた。\n\n桐野が封筒を取り出した。「西郷さん、これを提出させていただきます。過去数年間のハラスメント記録です」\n\n沈黙が会議室を満たした。\n\n西郷は立ち尽くした。言葉が出なかった。一枚一枚、記録が読み上げられた。怒鳴り声の録音。休職届のコピー。涙の証言。自分が「やってきたこと」が、他人の声で再生された。\n\n村田新八だけが、最後まで西郷を見ていた。目に涙を浮かべながら、それでも視線を逸らさなかった。\n\n処分は「諭旨退職」だった。\n\n帰り道、西郷は一人でタクシーに乗った。窓の外に、見慣れた鹿児島の街が流れていった。\n\n「……わしは、何をしとったんじゃろか」\n\n〜 天を敬えど、人を傷つけた男の末路 〜"
+  },
+
+  martyr: {
+    icon: "🔥",
+    title: "孤高の殉職エンド",
+    subtitle: "「ひとり城山に散る」",
+    rarity: "★★★ レア",
+    condition: "義80↑ かつ 信40↓",
+    shibaComment: "孤独というものは、強い人間をさらに強くし、弱い人間を壊す。西郷は孤独の中で壊れなかった。それは彼が「天」という、人間より大きなものを相手にしていたからであろう。誰もついてこなくとも、天だけはいつもそこにあった。",
+    desc: "誰もついてこなかった。それでも、あなたは戦った。\n\n孤立無援の中、西郷は最後の一人になっても退かなかった。周囲からは「頑固な時代遅れ」と笑われたが、その顔には不思議な平穏があった。\n\n「わしは正しかと思うことをしたまでじゃ」\n\n後世、この時代のことを調べた歴史家が西郷の日記を発見した。そこには誰かへの恨みは一言もなく、ただ「天に恥じない生き方」への言及だけが残っていた。\n\n〜 独り、されど天と共に 〜"
+  },
+
+  executive: {
+    icon: "🏢",
+    title: "大出世エンド",
+    subtitle: "「組織の中で生き抜く男」",
+    rarity: "★★ アンコモン",
+    condition: "信80↑ かつ 義50以上 かつ 在職",
+    shibaComment: "大久保利通という男は、西郷と正反対の生き方をした。組織を動かし、制度を作り、権力を行使した。しかし西郷がいなければ、大久保の仕事も半分は成り立たなかった。組織の中で生き残ることもまた、ひとつの才能である。",
+    desc: "あなたは組織を生き抜いた。\n\n義を曲げすぎず、しかし現実も見据えた西郷は、大久保副社長の信頼を勝ち取り、ついに取締役に就任した。\n\n「西郷さんが役員になった！？」後輩たちは歓喜した。ポジションを得た西郷は内部から会社を変え始めた——粛々と、しかし確実に。\n\n薩摩物産は、気づけば「人を大切にする会社」として業界で有名になっていた。\n\n〜 内なる革命 〜"
+  },
+
+  executive_betrayed: {
+    icon: "🏢",
+    title: "大出世エンド〈孤独な頂上〉",
+    subtitle: "「役員室に、誰も来なかった」",
+    rarity: "★★ アンコモン（隠し）",
+    condition: "大出世エンド かつ パワハラ歴あり",
+    shibaComment: "権力と人望は、似て非なるものである。権力は制度が与えるが、人望は人間が与える。西郷はかつて人望だけで万の人を動かした男であった。それを自ら手放した代償は、役員室の静けさの中にあった。",
+    desc: "辞令が出た。取締役就任。\n\n就任初日、西郷は部下たちを集めて所信表明をした。「これからもよろしく頼む」——シンとした空気が漂った。拍手はあった。しかし目が合う者は一人もいなかった。\n\n懇親会の幹事を誰も名乗り出なかった。総務が代わりに手配した。テーブルには笑顔があった。しかし西郷が席を外すたびに、会話が止まった。\n\n桐野利秋は乾杯の後、早退した。「子供の体調が」と言い残して。篠原国幹は最初から欠席だった。村田新八はずっとスマホを見ていた。\n\n役員室に戻ると、デスクの上に一枚のメモがあった。「異動希望書 提出者：別府晋介」\n\n大久保がドアをノックした。「お前、後輩に慕われてるか？」\n\n西郷はしばらく黙ってから、答えた。「……努力します」\n\n肩書は手に入れた。しかし部下たちの目に宿る、あの小さな炎——それだけが、どうしても手に入らなかった。\n\n〜 頂上は、思ったより寒かった 〜"
+  },
+
+  pragmatist: {
+    icon: "💼",
+    title: "リアリスト昇進エンド",
+    subtitle: "「生き残ることも、戦いだ」",
+    rarity: "★★ アンコモン",
+    condition: "信70↑ かつ 義40↓",
+    shibaComment: "大久保利通はこういう生き方をした。西郷には向かないと思われた道を、西郷が歩いている。それは裏切りではなく、もうひとつの西郷の可能性であったかもしれぬ。星空を思い出したということは、まだ何かが残っていたということだ。",
+    desc: "あなたは生き残った。それが正解かは、誰にもわからない。\n\n義よりも現実を選び続けた西郷は、部長→本部長→常務へと着実に昇り詰めた。後輩たちとの絆は薄れたが、そのぶん経営判断の力がついた。\n\n退職パーティーの日、大久保が「お前は変わったな」と囁いた。西郷は笑って、グラスを傾けた。\n\n夜、一人でタクシーに乗りながら、遠い日に奄美の離島で見た星空を思い出した。\n\n〜 いつか星よ、また会おう 〜"
+  },
+
+  reformer: {
+    icon: "⚙️",
+    title: "令和の改革者エンド",
+    subtitle: "「新しい薩摩を作る」",
+    rarity: "★★ アンコモン",
+    condition: "能75↑",
+    shibaComment: "西郷が明治政府に残り続けたなら、あるいはこういう男になったかもしれない。廃藩置県も、徴兵令も、地租改正も——西郷はそれらの必要性を理解しつつ、人の痛みを知る男でもあった。制度と人情を両立させた者だけが、本当の改革者といえる。",
+    desc: "あなたは「変える力」を持っていた。\n\n義と現実のバランスを取りながら、西郷は地道に会社の制度を変えていった。残業文化の撤廃、後輩育成プログラムの創設、地方人材の積極登用——。\n\n「西郷さんって、実は経営者向きですよね」と若手に言われ、西郷は照れ笑いした。\n\n薩摩物産は10年後、「働きがいのある会社」ランキングで全国1位を獲得した。\n\n〜 敬天愛人、されど働き方改革 〜"
+  },
+
+  burnout: {
+    icon: "😮‍💨",
+    title: "過労燃え尽きエンド",
+    subtitle: "「わしも、人間じゃった」",
+    rarity: "★ コモン",
+    condition: "疲85↑",
+    shibaComment: "西郷隆盛は、犬を愛した男であった。政争に疲れた晩年、温泉と猟犬とともに過ごした日々が、彼には最も人間らしい時間であったという。倒れて初めて休む——それは西郷に限らず、この国の働き者に共通する悲しい性分である。",
+    desc: "ある朝、西郷は布団から起き上がれなくなった。\n\n人のために、会社のために、後輩のために——走り続けた結果、体が限界を超えていた。診断書には「過労による適応障害」とあった。\n\n3ヶ月の休職中、西郷は犬の散歩だけをして過ごした。何もしない時間の中で、ゆっくりと自分を取り戻していった。\n\n復職後の西郷は少しだけ「ゆるく」なった。「まあ、無理せんでよかよ」が口癖になった。それが、後輩たちには一番刺さった。\n\n〜 人間らしく、生きなおす 〜"
+  },
+
+  ordinary: {
+    icon: "☕",
+    title: "普通のサラリーマンエンド",
+    subtitle: "「それも、いかんもんじゃろか」",
+    rarity: "★ コモン",
+    condition: "全ステ中程度・疲低",
+    shibaComment: "歴史に名を残さなかった人間の方が、圧倒的に多い。しかしその大多数の「普通の人」がいなければ、英雄もまた存在できない。西郷が普通のサラリーマンとして生きた世界があったとすれば、それはそれで、悪くない世界であったと思う。",
+    desc: "気づけば、ごく普通の日々になっていた。\n\n大きな反乱も、壮絶な退社も、伝説の失踪もなかった。朝は犬と散歩して、昼は近所の定食屋で飯を食い、夜は焼酎を一杯やった。\n\n「西郷さん、最近丸くなりましたよね」とかつての後輩に言われた。「そうかのう」と笑って、また焼酎を頼んだ。\n\nこの結末を「失敗」と呼ぶ人もいるかもしれない。でも西郷本人は、存外悪い気がしていなかった。\n\n〜 天も、たまには休む 〜"
+  },
+
+  harassment: {
+    icon: "⚖️",
+    title: "労基署呼び出しエンド",
+    subtitle: "「西郷隆盛、ついにやらかす」",
+    rarity: "💀 問題エンド",
+    condition: "義30↓ かつ 信35↓",
+    shibaComment: "西郷の怒りは、もともと義に根ざしていた。しかしいつの間にか、義のない怒りが習慣になった。怒りとはそういうものである——最初は正義の炎であっても、燃え続けるうちに何もかもを焼き尽くす。",
+    desc: "ある朝、西郷の元に一通の封筒が届いた。差出人：鹿児島労働基準監督署。\n\n部下への怒鳴り声、深夜までの叱責、「使えん」という繰り返しの言葉——それらはすべて記録されていた。スマホで。\n\n桐野は3ヶ月間の休職から復帰しないまま、弁護士に相談していた。村田新八も。別府晋介も。\n\n会社は西郷を「無期限自宅待機」処分にした。\n\n廊下で大久保とすれ違った。目が合ったが、大久保は何も言わずに通り過ぎた。\n\n自宅で一人、西郷は犬の頭を撫でた。犬だけが、何も言わずそばにいた。\n\n「わしは……何をしとったんじゃろか」\n\n〜 敬天愛人、されど人を傷つけた 〜"
+  },
+
+  redemption: {
+    icon: "🙏",
+    title: "大西郷帰還エンド",
+    subtitle: "「全ての責任は、わしにある」",
+    rarity: "★★★ レア",
+    condition: "退職後・自ら出頭して責任を取る",
+    shibaComment: "西郷と大久保は、互いに嫌いになれない友人であった。政治的には決裂しても、人間としての縁は切れなかった。大久保が西郷の死を知ったとき、人目をはばからず泣いたという。この二人の間にあったものを、友情と呼ばずして何と呼ぼうか。",
+    desc: "「全ての責任は私にある」——西郷は単身、本社へ向かった。\n\n大久保副社長は長い沈黙の後、涙を流しながら言った。「お前は本当にバカだ。でも……お前がいてくれてよかった」\n\n降格処分となり、肩書も部下も失った。しかし晩年、西郷は顧問として会社に戻り、若手の育成だけに力を注いだ。\n\n「偉くなりたいわけじゃなか。ただ、役に立ちたかっただけじゃ」\n\n葬儀の日、かつての後輩たちが全国から集まった。誰も呼んでいないのに、式場は人で埋まった。\n\n〜 負けて、勝つ 〜"
+  },
+
+  silence: {
+    icon: "🌿",
+    title: "伝説の失踪エンド",
+    subtitle: "「もうよか……」",
+    rarity: "★★ アンコモン",
+    condition: "静かに去る・消える",
+    shibaComment: "西郷隆盛は生きていた、という説は今も根強い。それほど、この男の「死」を人々は信じたくなかったのである。姿を消した英雄は、消えることでかえって永遠になる。野菜を作りながら天を見上げる老人の姿を、私はどこか好ましく思う。",
+    desc: "西郷は誰にも告げず、荷物一つを持って山に入った。\n\n数日後、地元の農家が「西郷という老人がここで働いている」と噂した。その後の消息は誰も知らない。\n\n——しかし、西郷が育てた後輩たちは、それぞれの場所で「義と仁」の精神を持ち続けた。\n\n10年後、ある地方紙に一行だけ記事が載った。「元薩摩物産部長代理・西郷氏、農業法人を設立か」\n\n真偽は不明のまま、その記事はひっそりと人々の記憶に残った。\n\n〜 天のみぞ知る 〜"
+  },
+
+  silence_burned: {
+    icon: "🔥",
+    title: "焦土の失踪エンド",
+    subtitle: "「誰も、来なかった」",
+    rarity: "💀 問題エンド（隠し）",
+    condition: "退職後 かつ パワハラで全橋を燃やした",
+    shibaComment: "人間関係とは、長い年月をかけて築かれる構造物である。しかしそれを壊すのは、ほんの一瞬の怒声で足りる。西郷農園の野菜が美味かったという話だけが残った——それは救いなのか、それとも最後の皮肉なのか。",
+    desc: "会社を去った。誰も見送らなかった。\n\n翌日、桐野利秋から一通のLINEが届いた。既読をつけたまま、西郷は返信しなかった。その後、メッセージは来なかった。\n\n鹿児島に帰った。犬だけがいた。\n\n「西郷塾」の看板を立てようとしたが、手が止まった。かつて怒鳴りつけた顔が、次々と浮かんだ。あの時の村田新八の震える手。桐野の涙。別府の、振り返った目。\n\n看板は、結局立てなかった。\n\n山に入った。深く、深く。\n\n——数年後、かつての同僚が偶然、山奥の無人市場で「鹿児島産・西郷農園」という名の野菜を見つけた。買って帰り、食べた。美味かった。\n\nそれだけだった。\n\n〜 燃やしたものは、もう戻らない 〜"
+  },
+
+  perfect: {
+    icon: "🌸",
+    title: "南洲翁・完全体エンド",
+    subtitle: "「敬天愛人、これに尽きる」",
+    rarity: "★★★★ 超レア",
+    condition: "義70↑ 信70↑ 能70↑ 疲50↓ （全バランス型）",
+    shibaComment: "西郷南洲という人物を理解しようとするとき、私はいつも「敬天愛人」という四字に行き着く。天を敬い、人を愛す——これほど単純で、これほど難しい言葉はない。それを実践した人間が一人でもいたとすれば、日本の近代はまだ救われている。",
+    desc: "これが、西郷隆盛の本当の姿だったのかもしれない。\n\n義を持ち、組織への信頼も失わず、変える能力も備え、自分を壊さずに走り続けた。\n\n晩年、西郷は講演を頼まれてこう語った。「わしの生き方に秘訣はなか。ただ天を相手にして、己を偽らなかっただけじゃ」\n\n鹿児島には「西郷隆盛記念サラリーマン大賞」が設立され、毎年「義と能と信を持って働く人」に贈られている。\n\n受賞者はみな、涙を流して言う——「この人みたいに生きたい、と思っていました」と。\n\n〜 天を敬い、人を愛す 〜"
+  }
+};
+
+// =====================================================
+// 5年目・別バージョン：会社に残っていた場合
+// =====================================================
+const event5_stayed = {
+  year: "第5年目（最終章）",
+  title: "社内反乱——腹心たちの決起",
+  historical: "📜 史実：西南戦争（1877年）。西郷は士族反乱の象徴として担ぎ上げられ、城山で最期を迎えた",
+  portrait: "🔥",
+  period: "最終決戦編",
+  desc: "会社に残り続けた西郷のもとに、ある日、桐野利秋・篠原国幹・村田新八が連れ立ってやってきた。\n\n「西郷さん、もう我慢の限界です。本社のやり方に黙って従うくらいなら、俺たちで内部告発します。ついてきてください」\n\n——桐野の目には本気の炎が宿っていた。\n\n会社を辞めなかったことで、西郷はまだ「内側」にいる。だからこそ、この反乱を止める力もある。そして煽る力も。",
+  quote: "「おはん、もうここらでよか」",
+  choices: [
+    {
+      text: "内部告発に同調し、社内から本社を揺さぶる。変えるなら今だ",
+      effect: "",
+      result: {
+        good: true,
+        title: "社内クーデター",
+        text: "西郷が加わったことで、内部告発は組織立ったものになった。コンプライアンス委員会への申告、社外取締役への直訴、メディアへのリーク——桐野・篠原・村田と連携し、本社の腐敗を次々と白日の下に晒した。\n\n会社は揺れた。役員が数名辞任した。西郷も懲戒処分を受けたが、処分は「訓告」に留まった。\n\n「正しいことをした。それだけじゃ」",
+        changes: {loyalty:25, skill:5, trust:-15, stress:20}
+        // endingなし → selectEnding()（在職ルート）へ
+      }
+    },
+    {
+      text: "桐野たちを説得して止める。内側から変える道をまだ諦めていない",
+      effect: "",
+      result: {
+        good: true,
+        title: "社内の調停者",
+        text: "「わかった。ただ、やり方を変えよう」\n\n西郷は桐野たちを個別に呼び出し、一人ひとりと話した。感情を整理し、証拠を揃え、正式な社内申告ルートを使う——その道筋を一緒に作った。\n\n反乱は「改革提案」に姿を変え、半年後に新設されたコンプライアンス委員会の初代委員長に西郷が就任した。",
+        changes: {loyalty:10, skill:10, trust:15, stress:15}
+        // endingなし → selectEnding()（在職ルート）へ
+      }
+    },
+    {
+      text: "桐野たちの訴えを大久保副社長に直接取り次ぎ、正式な経営課題として議題に乗せる",
+      effect: "",
+      result: {
+        good: true,
+        title: "信頼の架け橋",
+        text: "「わかった。わしが大久保に話す」\n\n西郷は翌朝、大久保副社長のオフィスに単独で乗り込んだ。感情ではなく、データと事実を並べて、静かに訴えた。\n\n大久保は長い沈黙の後、「……お前が動いてくれるなら、聞こう」と言った。\n\n3ヶ月後、社内改革委員会が発足した。委員長は西郷。副委員長は桐野利秋。\n\n「西郷さんがいなければ、俺たちはただの反乱軍でした」と桐野は後に語った。",
+        changes: {loyalty:5, skill:10, trust:25, stress:10},
+        ending: "executive"
+      }
+    },
+    {
+      text: "「わしには関係なか」と突き放し、今度こそ静かに辞表を出す",
+      effect: "",
+      setsLeftCompany: true,
+      isResignation: true,
+      result: {
+        good: false,
+        title: "遅すぎた退場",
+        text: "「お前たちだけでやれ。わしはもう疲れた」\n\n桐野が「西郷さん……」と呟いたが、西郷はもう振り返らなかった。\n\n辞表を提出し、荷物をまとめ、誰とも目を合わせずにオフィスを出た。エレベーターが閉まる瞬間、篠原国幹と目が合った。篠原は何も言わなかった。\n\n——会社を出た西郷は、ゆっくりと歩いた。どこへ向かうかも決めないまま。",
+        textPowerhara: "「お前たちだけでやれ。わしはもう疲れた」\n\n誰も、引き留めなかった。\n\n荷物をまとめながら、西郷はちらりと振り返った。桐野利秋は背中を向けていた。篠原国幹はパソコンの画面から目を上げなかった。村田新八は席にいなかった。別府晋介だけが小さく頭を下げたが、それだけだった。\n\n引き留める声は、どこからも来なかった。\n\n——エレベーターの扉が閉まった。西郷の目に、自分の顔が映った。",
+        changes: {loyalty:-10, skill:0, trust:-5, stress:-20},
+        ending: "silence"
+      }
+    },
+    {
+      text: "「お前らみたいな使えん連中がガタガタ言うな！！黙って働け！！」——社内で全員を一喝する",
+      effect: "",
+      powerhara: true,
+      result: {
+        good: false,
+        title: "味方さえも失った",
+        text: "「反乱？笑わせるな！！お前らが無能だから会社がこうなるんじゃろうが！！黙って働け！！」\n\n桐野利秋が立ち上がった。静かな声で、しかしはっきりと言った。「西郷さん、あなたとはもう終わりです」\n\n三人が揃って踵を返した。後日、桐野・篠原・村田の三人は連名で人事部へハラスメント申告書を提出した。\n\n西郷の机の上に「就業規則第〇条に基づく厳重注意」の書面が置かれた朝、別府晋介だけが遠くから会釈した。それが、最後だった。",
+        changes: {loyalty:-35, skill:-10, trust:-25, stress:-10},
+        ending: "harassment"
+      }
+    }
+  ]
+};
+
+// =====================================================
+// ENDING SELECTION LOGIC (stat-based, 8 branches)
+// =====================================================
+function selectEnding() {
+  const { loyalty: lo, skill: sk, trust: tr, stress: st } = state;
+  const left = state.leftCompany;
+
+  // パワハラ問題エンド: 義と信が極端に低い（在職のみ）
+  if (!left && lo <= 30 && tr <= 35) return 'harassment';
+
+  // ── 会社を辞めている場合 ──────────────────────────
+  if (left) {
+    // 超レア: 義・能・信すべて高く疲低（野の賢人）
+    if (lo >= 70 && sk >= 70 && tr >= 70 && st <= 50) return 'perfect';
+    // 城山系: 義MAXで退職後決起
+    if (lo >= 80 && tr >= 50) return 'legend';
+    if (lo >= 80 && tr < 50) return 'martyr';
+    // 過労燃え尽き
+    if (st >= 85) return 'burnout';
+    // それ以外は失踪（退職後に「普通の会社員」はありえない）
+    return 'silence';
+  }
+
+  // ── 会社に残っている場合 ─────────────────────────
+  // 超レア: 全バランス型
+  if (lo >= 70 && sk >= 70 && tr >= 70 && st <= 50) return 'perfect';
+  // 城山系（在職のまま最終決戦）
+  if (lo >= 80 && tr >= 50) return 'legend';
+  if (lo >= 80 && tr < 50) return 'martyr';
+  // 過労燃え尽き
+  if (st >= 85) return 'burnout';
+  // 大出世: 信MAX・義あり（在職のみ）
+  if (tr >= 80 && lo >= 50) return 'executive';
+  // リアリスト昇進: 信HIGH・義低（在職のみ）
+  if (tr >= 70 && lo < 50) return 'pragmatist';
+  // 令和の改革者: 能HIGH（在職のみ）
+  if (sk >= 75) return 'reformer';
+  // 普通のサラリーマン: それ以外（在職のみ）
+  return 'ordinary';
+}
+
+let state = { loyalty: 70, skill: 65, trust: 60, stress: 30, eventIndex: 0, leftCompany: false, powerharaCount: 0 };
+
+function startGame() {
+  document.getElementById('title-screen').style.display = 'none';
+  document.getElementById('game-screen').style.display = 'block';
+  renderProgressDots();
+  renderEvent();
+}
+
+function renderProgressDots() {
+  const dots = document.getElementById('progress-dots');
+  dots.innerHTML = events.map((_, i) => 
+    `<div class="dot ${i < state.eventIndex ? 'done' : i === state.eventIndex ? 'active' : ''}"></div>`
+  ).join('');
+}
+
+function renderEvent() {
+  let ev = events[state.eventIndex];
+  // 5年目（index=4）はleftCompanyフラグで別シナリオに差し替え
+  if (state.eventIndex === 4 && !state.leftCompany) {
+    ev = event5_stayed;
+  }
+  const area = document.getElementById('event-area');
+  document.getElementById('year-display').textContent = `Year ${state.eventIndex + 1}`;
+  
+  area.innerHTML = `
+    <div class="event-card">
+      <div class="event-period">${ev.period}</div>
+      <div class="event-title">${ev.title}</div>
+      <div class="historical-link">${ev.historical}</div>
+      <div class="event-portrait">${ev.portrait}</div>
+      <div class="event-desc">${ev.desc.replace(/\n/g,'<br>')}</div>
+      <div class="saigo-quote">${ev.quote}</div>
+      <div class="choices-grid">
+        ${ev.choices.map((c, i) => `
+          <button class="choice-btn${c.powerhara ? ' danger' : ''}" onclick="makeChoice(${i})">
+            ${c.text}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function makeChoice(choiceIndex) {
+  let ev = events[state.eventIndex];
+  if (state.eventIndex === 4 && !state.leftCompany) {
+    ev = event5_stayed;
+  }
+  const choice = ev.choices[choiceIndex];
+  let result = choice.result;
+
+  if (result.changes) {
+    state.loyalty = Math.max(0, Math.min(100, state.loyalty + result.changes.loyalty));
+    state.skill = Math.max(0, Math.min(100, state.skill + result.changes.skill));
+    state.trust = Math.max(0, Math.min(100, state.trust + result.changes.trust));
+    state.stress = Math.max(0, Math.min(100, state.stress + result.changes.stress));
+    updateStatBars();
+  }
+  if (choice.setsLeftCompany) state.leftCompany = true;
+  if (choice.powerhara) state.powerharaCount++;
+
+  // 辞表選択肢でパワハラ歴があれば「誰もついてこない」テキストに差し替え
+  if (choice.isResignation && state.powerharaCount >= 1 && result.textPowerhara) {
+    result = Object.assign({}, result, { text: result.textPowerhara, good: false });
+  }
+
+  const area = document.getElementById('event-area');
+  const changesHtml = result.changes ? buildChangesHtml(result.changes) : '';
+
+  area.innerHTML = `
+    <div class="result-panel ${result.good ? '' : 'bad'}">
+      <div class="result-title">${result.good ? '✦' : '✧'} ${result.title}</div>
+      <div class="result-text">${result.text.replace(/\n/g,'<br>')}</div>
+      ${changesHtml}
+    </div>
+    <button class="next-btn" onclick="nextEvent(${result.ending ? `'${result.ending}'` : 'null'})">
+      ${result.ending ? '結末を見る →' : state.eventIndex >= events.length - 1 ? '結末を見る →' : '次の出来事へ →'}
+    </button>
+  `;
+}
+
+function buildChangesHtml(changes) {
+  const labels = { loyalty:'義', skill:'能', trust:'信', stress:'疲' };
+  const items = Object.entries(changes)
+    .filter(([k,v]) => v !== 0)
+    .map(([k,v]) => `<span class="stat-change ${v > 0 ? 'up' : 'down'}">${labels[k]} ${v > 0 ? '+' : ''}${v}</span>`)
+    .join('');
+  return `<div class="stat-changes">${items}</div>`;
+}
+
+function updateStatBars() {
+  ['loyalty','skill','trust','stress'].forEach(k => {
+    document.getElementById(`bar-${k}`).style.width = state[k] + '%';
+    document.getElementById(`val-${k}`).textContent = state[k];
+  });
+}
+
+function nextEvent(endingKey) {
+  // If a choice directly forced an ending key, use selectEnding() for final flavor
+  // but honour direct ending keys from the final chapter choices
+  if (endingKey) { showEnding(endingKey); return; }
+  state.eventIndex++;
+  if (state.eventIndex >= events.length) {
+    showEnding(selectEnding());
+    return;
+  }
+  renderProgressDots();
+  renderEvent();
+}
+
+function showEnding(key) {
+  // 直接指定されたキー（選択肢から）はそのまま尊重する
+  // 自動判定（nextEventからnullで来た場合）のみstat計算
+  let resolvedKey = key ? key : selectEnding();
+
+  // 城山エンドへ進んだがパワハラ歴があれば「裏切られた城山」に差し替え
+  if (resolvedKey === 'legend' && state.powerharaCount >= 1) {
+    resolvedKey = 'legend_betrayed';
+  }
+  // 大出世エンドへ進んだがパワハラ歴があれば「空虚な出世」に差し替え
+  if (resolvedKey === 'executive' && state.powerharaCount >= 1) {
+    resolvedKey = 'executive_betrayed';
+  }
+  // 退職後・失踪エンドでパワハラ歴があれば「焦土の失踪」に差し替え
+  if (resolvedKey === 'silence' && state.leftCompany && state.powerharaCount >= 1) {
+    resolvedKey = 'silence_burned';
+  }
+
+  const ending = endings[resolvedKey] || endings['ordinary'];
+
+  document.getElementById('game-screen').style.display = 'none';
+  const endScreen = document.getElementById('ending-screen');
+  endScreen.style.display = 'flex';
+  document.getElementById('ending-icon').textContent = ending.icon;
+  document.getElementById('ending-title').textContent = ending.title;
+  document.getElementById('ending-subtitle').textContent = ending.subtitle;
+
+  const rarityColor = ending.rarity?.startsWith('★★★★') ? '#FFD700'
+    : ending.rarity?.startsWith('★★★') ? '#C8A84B'
+    : ending.rarity?.startsWith('★★') ? '#7ABD94'
+    : ending.rarity?.startsWith('💀') ? '#E05050'
+    : '#aaa';
+
+  const shibaText = ending.shibaComment || '';
+  const shibaHtml = shibaText ? `
+     <hr style="border-color:rgba(200,168,75,0.15); margin:1rem 0">
+     <div style="background:rgba(44,24,16,0.6); border:1px solid rgba(200,168,75,0.2); border-left:3px solid var(--gold); padding:0.9rem 1.1rem; border-radius:2px; font-size:0.82rem; line-height:1.9; color:rgba(245,237,214,0.8); font-style:italic;">
+       <div style="font-size:0.68rem; color:var(--gold); letter-spacing:0.2em; margin-bottom:0.5rem; font-style:normal;">📖 司馬R太郎の所感</div>
+       SHIBA_PLACEHOLDER
+     </div>` : '';
+
+  const descHtml = ending.desc.replace(/\n/g,'<br>');
+
+  document.getElementById('ending-desc').innerHTML = 
+    `<div style="text-align:center; margin-bottom:0.8rem">
+       <span style="font-size:0.75rem; color:${rarityColor}; letter-spacing:0.2em">${ending.rarity || ''}</span><br>
+       <span style="font-size:0.65rem; color:rgba(200,168,75,0.5); letter-spacing:0.1em">達成条件: ${ending.condition || ''}</span>
+     </div>
+     <hr style="border-color:rgba(200,168,75,0.15); margin:0.6rem 0 1rem">
+     <div style="margin-bottom:1rem">${descHtml}</div>
+     ${shibaHtml.replace('SHIBA_PLACEHOLDER', shibaText)}
+     <hr style="border-color:rgba(200,168,75,0.2); margin:1rem 0">
+     <div style="display:flex; gap:1.5rem; justify-content:center; font-size:0.85rem; flex-wrap:wrap">
+       <span style="color:#E05050">義: ${state.loyalty}</span>
+       <span style="color:#7ABD94">能: ${state.skill}</span>
+       <span style="color:#7BA4D4">信: ${state.trust}</span>
+       <span style="color:#F4C56A">疲: ${state.stress}</span>
+     </div>
+     <div style="text-align:center; margin-top:1rem; font-size:0.7rem; color:rgba(200,168,75,0.4); letter-spacing:0.15em">
+       エンディング ${Object.keys(endings).indexOf(resolvedKey)+1} / ${Object.keys(endings).length}
+     </div>`;
+}
+
+function resetGame() {
+  state = { loyalty: 70, skill: 65, trust: 60, stress: 30, eventIndex: 0, leftCompany: false, powerharaCount: 0 };
+  document.getElementById('ending-screen').style.display = 'none';
+  document.getElementById('title-screen').style.display = 'flex';
+}
+</script>
+</body>
+</html>
